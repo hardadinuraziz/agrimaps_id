@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriMap AI Checkout</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(180deg, #f4faf5 0%, #edf4ef 100%);
+        color: #173425;
+        margin: 0;
+        padding: 32px;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+        margin-top: 24px;
+      }
+      .plan {
+        background: white;
+        border: 1px solid #d8e5dc;
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 12px 28px rgba(15, 42, 27, 0.08);
+      }
+      .plan h3 {
+        margin-top: 0;
+      }
+      .price {
+        font-size: 2.4rem;
+        font-weight: 700;
+        margin: 12px 0;
+      }
+      .tag {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #eaf7ed;
+        font-size: 0.8rem;
+        font-weight: bold;
+        color: #1b6b49;
+      }
+      .features {
+        list-style: none;
+        padding: 0;
+        margin: 18px 0;
+      }
+      .features li {
+        margin-bottom: 8px;
+      }
+      .button {
+        background: #1a7f5a;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        width: 100%;
+      }
+      .button.secondary {
+        background: #dfe9e2;
+        color: #173425;
+        margin-top: 12px;
+      }
+      .panel {
+        margin-top: 28px;
+        background: #eaf7f0;
+        border: 1px solid #cfe7d7;
+        border-radius: 12px;
+        padding: 20px;
+      }
+      form {
+        display: grid;
+        gap: 12px;
+      }
+      input {
+        padding: 10px 12px;
+        border: 1px solid #c5d9cd;
+        border-radius: 8px;
+        font-size: 1rem;
+      }
+      .muted {
+        color: #45685a;
+      }
+      a {
+        color: #155f43;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <div class="tag">AgriMap AI</div>
+          <h1>Premium plans</h1>
+        </div>
+        <a href="./admin.html">Open admin dashboard</a>
+      </div>
+
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <div class="muted">Basic agronomy operations</div>
+          <ul class="features">
+            <li>Dashboard overview</li>
+            <li>Field plots</li>
+            <li>Limited reporting</li>
+          </ul>
+          <button class="button" data-plan="FREE">Start free</button>
+        </div>
+
+        <div class="plan">
+          <h3>Individu</h3>
+          <div class="price">Rp2.500.000</div>
+          <div class="muted">Per pengguna per bulan</div>
+          <ul class="features">
+            <li>Satellite imagery</li>
+            <li>AI insights</li>
+            <li>Advanced reporting</li>
+          </ul>
+          <button class="button" data-plan="PRO">Pilih Individu</button>
+        </div>
+
+        <div class="plan">
+          <h3>Korporasi</h3>
+          <div class="price">Rp4.500.000</div>
+          <div class="muted">Per organisasi per bulan, termasuk 1.000 ha</div>
+          <ul class="features">
+            <li>Team collaboration</li>
+            <li>API access</li>
+            <li>Offline sync</li>
+          </ul>
+          <button class="button" data-plan="ENTERPRISE">Hitung korporasi</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Checkout form</h3>
+        <form id="checkout-form">
+          <label>
+            User ID
+            <input id="userId" type="text" value="demo-user-001" />
+          </label>
+          <label>
+            Email
+            <input id="customerEmail" type="email" value="demo@example.com" />
+          </label>
+          <label>
+            Organization ID (required for corporate)
+            <input id="organizationId" type="text" placeholder="Your organization ID" />
+          </label>
+          <label>
+            Total land area in hectares (required for corporate)
+            <input id="areaHectares" type="number" min="0.000001" step="any" placeholder="e.g. 1500" />
+          </label>
+          <button type="submit" class="button">Create checkout session</button>
+        </form>
+      </div>
+
+      <div id="result" class="panel">Waiting for a plan selection...</div>
+    </div>
+
+    <script src="./checkout.js"></script>
+  </body>
+</html>

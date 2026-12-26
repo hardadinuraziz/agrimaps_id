@@ -1,0 +1,11 @@
+**/node_modules
+**/.pnpm-store
+**/.venv
+**/__pycache__
+**/.pytest_cache
+apps/api/dist
+apps/web/.next
+.git
+.env
+.env.*
+!.env.example

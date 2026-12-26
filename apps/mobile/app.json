@@ -1,0 +1,73 @@
+{
+  "name": "AgriMapAI",
+  "displayName": "AgriMap AI",
+  "slug": "agrimap-ai",
+  "version": "1.0.0",
+  "description": "AgriMap AI mobile app for polygon GIS and AI-powered agriculture",
+  "owner": "agrimap-ai",
+  "orientation": "portrait",
+  "icon": "./assets/icon.png",
+  "userInterfaceStyle": "light",
+  "splash": {
+    "image": "./assets/splash.png",
+    "resizeMode": "contain",
+    "backgroundColor": "#ffffff"
+  },
+  "updates": {
+    "fallbackToCacheTimeout": 0
+  },
+  "assetBundlePatterns": ["**/*"],
+  "ios": {
+    "supportsTablet": true,
+    "bundleIdentifier": "com.agrimap.ai",
+    "buildNumber": "1.0.0",
+    "infoPlist": {
+      "NSLocationWhenInUseUsageDescription": "AgriMap AI needs access to your location for field mapping and GPS tracking.",
+      "NSLocationAlwaysAndWhenInUseUsageDescription": "AgriMap AI needs access to your location for field mapping and GPS tracking.",
+      "NSCameraUsageDescription": "AgriMap AI needs access to your camera for field observation photos.",
+      "NSPhotoLibraryUsageDescription": "AgriMap AI needs access to your photo library for saving observation photos.",
+      "NSAppleMusicUsageDescription": "AgriMap AI needs access to media for field documentation.",
+      "UIBackgroundModes": ["location", "remote-notification"]
+    }
+  },
+  "android": {
+    "package": "com.agrimap.ai",
+    "versionCode": 1,
+    "adaptiveIcon": {
+      "foregroundImage": "./assets/adaptive-icon.png",
+      "backgroundColor": "#ffffff"
+    },
+    "permissions": [
+      "ACCESS_COARSE_LOCATION",
+      "ACCESS_FINE_LOCATION",
+      "CAMERA",
+      "READ_EXTERNAL_STORAGE",
+      "WRITE_EXTERNAL_STORAGE",
+      "FOREGROUND_SERVICE",
+      "FOREGROUND_SERVICE_LOCATION",
+      "POST_NOTIFICATIONS"
+    ],
+    "intentFilters": []
+  },
+  "web": {
+    "favicon": "./assets/favicon.png"
+  },
+  "plugins": [
+    [
+      "expo-location",
+      {
+        "locationAlwaysAndWhenInUsePermission": "AgriMap AI needs access to your location for field mapping and GPS tracking."
+      }
+    ],
+    "expo-camera",
+    "expo-notifications",
+    "expo-secure-store"
+  ],
+  "extra": {
+    "eas": {
+      "projectId": "agrimap-ai-mobile"
+    },
+    "apiUrl": "https://api.agrimap.ai",
+    "environment": "development"
+  }
+}

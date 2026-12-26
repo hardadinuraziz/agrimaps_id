@@ -1,0 +1,9 @@
+/* eslint-env jest */
+
+// Mock native modules that are not available in the Jest environment.
+jest.mock('@react-native-async-storage/async-storage', () =>
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+
+// Silence the new NativeEventEmitter warning in tests.
+jest.mock('react-native/Libraries/EventEmitter/NativeEventEmitter');

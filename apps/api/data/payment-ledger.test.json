@@ -1,0 +1,31 @@
+{
+  "invoices": [],
+  "transactions": [
+    {
+      "userId": "user_456",
+      "type": "webhook",
+      "plan": "ENTERPRISE",
+      "provider": "stripe",
+      "status": "ACTIVE",
+      "metadata": {
+        "eventType": "invoice.paid"
+      },
+      "id": "txn_1794724558593_ccfarx",
+      "createdAt": "2026-11-15T06:35:58.593Z"
+    }
+  ],
+  "auditTrail": [
+    {
+      "id": "audit_1794724558592_inxzbd",
+      "provider": "stripe",
+      "eventType": "invoice.paid",
+      "userId": "user_456",
+      "status": "ACTIVE",
+      "payload": {
+        "plan": "ENTERPRISE",
+        "eventType": "invoice.paid"
+      },
+      "createdAt": "2026-11-15T06:35:58.592Z"
+    }
+  ]
+}

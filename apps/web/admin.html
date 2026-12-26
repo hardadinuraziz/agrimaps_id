@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriMap AI Admin Dashboard</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f7f3;
+        color: #152e22;
+        margin: 0;
+        padding: 24px;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin-bottom: 8px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin: 24px 0;
+      }
+      .card {
+        padding: 20px;
+        border-radius: 14px;
+        background: white;
+        border: 1px solid #d8e4dc;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th, td {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid #e7efe7;
+      }
+      .muted {
+        color: #4f6d60;
+      }
+      .button {
+        background: #1a7f5a;
+        border: none;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Payment Admin Dashboard</h1>
+      <p class="muted">Current billing, invoice, and subscription health.</p>
+
+      <div class="cards">
+        <div class="card">
+          <strong>Invoices</strong>
+          <div id="invoice-count">Loading...</div>
+        </div>
+        <div class="card">
+          <strong>Transactions</strong>
+          <div id="transaction-count">Loading...</div>
+        </div>
+        <div class="card">
+          <strong>Webhook Events</strong>
+          <div id="audit-count">Loading...</div>
+        </div>
+      </div>
+
+      <h2>Invoices</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Plan</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="invoice-body"></tbody>
+      </table>
+
+      <h2 style="margin-top: 32px;">Transactions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Plan</th>
+            <th>Type</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="transaction-body"></tbody>
+      </table>
+
+      <h2 style="margin-top: 32px;">Audit log</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>User</th>
+            <th>Status</th>
+            <th>Provider</th>
+          </tr>
+        </thead>
+        <tbody id="audit-body"></tbody>
+      </table>
+    </div>
+
+    <script src="./admin.js"></script>
+  </body>
+</html>

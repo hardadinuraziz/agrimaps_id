@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agrimap-ai-platform"
+version = "0.1.0"
+description = "Multi-tenant Python AI platform for AgriMap AI"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "fastapi==0.162.4",
+  "pydantic==2.12.5",
+  "pydantic-settings==2.7.0",
+  "uvicorn==0.54.0",
+  "httpx==0.28.1",
+  "python-dotenv==1.0.1",
+  "structlog==24.4.0",
+  "opentelemetry-api==1.45.2",
+  "opentelemetry-sdk==1.45.2",
+  "opentelemetry-exporter-otlp==1.45.2",
+  "opentelemetry-instrumentation-fastapi>=0.55b0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "pytest-asyncio==0.24.0",
+  "ruff==0.8.0",
+]
+
+tracing = [
+  "opentelemetry-exporter-otlp-proto-http==1.45.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

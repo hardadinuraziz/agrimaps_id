@@ -1,0 +1,37 @@
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Node.js and pnpm
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+
+# Frontend and mobile build output
+.next/
+out/
+.expo/
+web-build/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local tooling and editor state
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.vs/
+.kilo/

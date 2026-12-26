@@ -1,0 +1,26 @@
+{
+  "name": "agrimap-ai",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "infra:config": "docker compose config --quiet",
+    "infra:up": "docker compose up -d postgres pgadmin redis ai ai-platform",
+    "infra:up:all": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:verify": "node scripts/verify-infrastructure.mjs",
+    "db:seed": "corepack pnpm --dir apps/api db:seed",
+    "api:dev": "corepack pnpm --dir apps/api start:dev",
+    "api:build": "corepack pnpm --dir apps/api build",
+    "api:test": "corepack pnpm --dir apps/api test",
+    "web:dev": "corepack pnpm --dir apps/web dev",
+    "web:build": "corepack pnpm --dir apps/web build",
+    "mobile:start": "corepack pnpm --dir apps/mobile start",
+    "mobile:android": "corepack pnpm --dir apps/mobile android",
+    "mobile:ios": "corepack pnpm --dir apps/mobile ios",
+    "mobile:test": "corepack pnpm --dir apps/mobile test"
+  }
+}

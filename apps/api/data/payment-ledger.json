@@ -1,0 +1,160 @@
+{
+  "invoices": [
+    {
+      "userId": "user_123",
+      "plan": "PRO",
+      "sessionId": "cs_test_123",
+      "amount": 49,
+      "currency": "USD",
+      "status": "paid",
+      "provider": "stripe",
+      "id": "inv_1794401084756_uccxpd",
+      "createdAt": "2026-11-11T12:44:44.756Z"
+    },
+    {
+      "userId": "user_123",
+      "plan": "PRO",
+      "sessionId": "cs_test_123",
+      "amount": 49,
+      "currency": "USD",
+      "status": "paid",
+      "provider": "stripe",
+      "id": "inv_1794401195556_vh48y8",
+      "createdAt": "2026-11-11T12:46:35.556Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "inv_1794401084756_uccxpd",
+      "userId": "user_123",
+      "type": "checkout",
+      "plan": "PRO",
+      "provider": "stripe",
+      "status": "paid",
+      "createdAt": "2026-11-11T12:44:44.756Z",
+      "metadata": {
+        "sessionId": "cs_test_123",
+        "amount": 49
+      }
+    },
+    {
+      "userId": "user_123",
+      "type": "webhook",
+      "plan": "PRO",
+      "provider": "stripe",
+      "status": "paid",
+      "metadata": {
+        "eventType": "checkout.session.completed",
+        "sessionId": "cs_test_123",
+        "amount_total": 4900,
+        "currency": "usd"
+      },
+      "id": "txn_1794401084759_vrweu7",
+      "createdAt": "2026-11-11T12:44:44.759Z"
+    },
+    {
+      "userId": "user_456",
+      "type": "webhook",
+      "plan": "ENTERPRISE",
+      "provider": "stripe",
+      "status": "ACTIVE",
+      "metadata": {
+        "eventType": "invoice.paid"
+      },
+      "id": "txn_1794401084766_oy3j57",
+      "createdAt": "2026-11-11T12:44:44.766Z"
+    },
+    {
+      "id": "inv_1794401195556_vh48y8",
+      "userId": "user_123",
+      "type": "checkout",
+      "plan": "PRO",
+      "provider": "stripe",
+      "status": "paid",
+      "createdAt": "2026-11-11T12:46:35.556Z",
+      "metadata": {
+        "sessionId": "cs_test_123",
+        "amount": 49
+      }
+    },
+    {
+      "userId": "user_123",
+      "type": "webhook",
+      "plan": "PRO",
+      "provider": "stripe",
+      "status": "paid",
+      "metadata": {
+        "eventType": "checkout.session.completed",
+        "sessionId": "cs_test_123",
+        "amount_total": 4900,
+        "currency": "usd"
+      },
+      "id": "txn_1794401195558_run2k2",
+      "createdAt": "2026-11-11T12:46:35.558Z"
+    },
+    {
+      "userId": "user_456",
+      "type": "webhook",
+      "plan": "ENTERPRISE",
+      "provider": "stripe",
+      "status": "ACTIVE",
+      "metadata": {
+        "eventType": "invoice.paid"
+      },
+      "id": "txn_1794401195595_hukc8f",
+      "createdAt": "2026-11-11T12:46:35.595Z"
+    }
+  ],
+  "auditTrail": [
+    {
+      "id": "audit_1794401084757_vijpvu",
+      "provider": "stripe",
+      "eventType": "checkout.session.completed",
+      "userId": "user_123",
+      "status": "paid",
+      "payload": {
+        "sessionId": "cs_test_123",
+        "amount_total": 4900,
+        "currency": "usd"
+      },
+      "createdAt": "2026-11-11T12:44:44.757Z"
+    },
+    {
+      "id": "audit_1794401084765_j8aluq",
+      "provider": "stripe",
+      "eventType": "invoice.paid",
+      "userId": "user_456",
+      "status": "ACTIVE",
+      "payload": {
+        "plan": "ENTERPRISE",
+        "eventType": "invoice.paid"
+      },
+      "createdAt": "2026-11-11T12:44:44.765Z"
+    },
+    {
+      "id": "audit_1794401195557_szt7vv",
+      "provider": "stripe",
+      "eventType": "checkout.session.completed",
+      "userId": "user_123",
+      "status": "paid",
+      "payload": {
+        "sessionId": "cs_test_123",
+        "amount_total": 4900,
+        "currency": "usd"
+      },
+      "createdAt": "2026-11-11T12:46:35.557Z"
+    },
+    {
+      "id": "audit_1794401195594_d1f00x",
+      "provider": "stripe",
+      "eventType": "invoice.paid",
+      "userId": "user_456",
+      "status": "ACTIVE",
+      "payload": {
+        "plan": "ENTERPRISE",
+        "eventType": "invoice.paid"
+      },
+      "createdAt": "2026-11-11T12:46:35.594Z"
+    }
+  ]
+}

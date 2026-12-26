@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# React Native / Metro
+.metro-health-check*
+*.jsbundle
+
+# Android
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/.idea/
+*.keystore
+!debug.keystore
+
+# iOS
+ios/Pods/
+ios/build/
+ios/DerivedData/
+*.xcworkspace/xcuserdata/
+
+# Testing
+coverage/
+
+# OS / editor
+.DS_Store
+*.log
+.env
+.env.local
